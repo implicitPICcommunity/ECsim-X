@@ -1,4 +1,4 @@
-# INPUT FILE for GEM challenge case
+#INPUT FILE for GEM challenge case
 # 2 Species
 
 #  %%%%%%%%%%%%%%%%%%% Input/Output flags %%%%%%%%%%%%%%%%%%
@@ -31,8 +31,8 @@ B1z = 0.000
 delta = 0.5
 
 #  %%%%%%%%%%%%%%%%%%% TIME %%%%%%%%%%%%%%%%%%
-dt = 0.028             # dt = time step  
-ncycles =11 //  301         # cycles
+dt = 0.1             # dt = time step  
+ncycles = 601         # cycles
 th = 0.5               # th =   decentering parameter
 c = 1.0                # c = light speed 
 
@@ -41,8 +41,8 @@ Smooth = 1.0           # Smoothing value (5-points stencil)
 
 
 # %%%%%%%%%%%%%%%%%% BOX SIZE %%%%%%%%%%%%%%%
-Lx =   3.84            # Lx = simulation box length - x direction   
-Ly =   3.84            # Ly = simulation box length - y direction
+Lx =   6.0            # Lx = simulation box length - x direction   
+Ly =   1.0          # Ly = simulation box length - y direction
 Lz =   1.0             # Lz = simulation box length - z direction   
 
 x_center =   1.        # Lx = simulation box length - x direction in m  
@@ -53,13 +53,13 @@ L_square =   .1
 CoilD = 25.2	       #magnetic coil diameter -- Proposed WB8 simulation dimensions. 
 CoilSpacing= 40.0      #spacing parameter for magnets 
 
-nxc =  96              # nxc = number of cells - x direction        
-nyc =  96             # nyc = number of cells - y direction
+nxc =  128              # nxc = number of cells - x direction        
+nyc =  1             # nyc = number of cells - y direction
 nzc =  1               # nzc = number of cells - z direction        
 
 # %%%%%%%%%%%%%%%%%% MPI TOPOLOGY %%%%%%%%%%%%%%%
-XLEN = 2 #6               # Number of subdomains in the X direction
-YLEN = 2 #6               # Number of subdomains in the X direction
+XLEN = 1            # Number of subdomains in the X direction
+YLEN = 1               # Number of subdomains in the X direction
 ZLEN = 1               # Number of subdomains in the X direction
 
 # %%%%%%%%%%%%%% PARTICLES %%%%%%%%%%%%%%%%%
@@ -68,21 +68,21 @@ ZLEN = 1               # Number of subdomains in the X direction
 #    2,3,4,5,... = ions
 # %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-ns = 4                                 # Number of particles
-rhoINIT         = 0.5  0.5  0.5  0.5 # Initial density (make sure you are neutral)
-rhoINJECT       = 0.0  0.0  0.0  0.0 # Injection density (make sure you are neutral)
-TrackParticleID = 0    0     0    0  # TrackParticleID[species] = 1=true, 0=false 
+ns = 3                                 # Number of particles
+rhoINIT         = 0.5  0.5  1.0   # Initial density (make sure you are neutral)
+rhoINJECT       = 0.0  0.0  0.0   # Injection density (make sure you are neutral)
+TrackParticleID = 1    1     1    # TrackParticleID[species] = 1=true, 0=false 
 
-npcelx          = 20   20   20     20 # Particles per cell in X
-npcely          = 20   20   20     20 # Particles per cell in Y
-npcelz          = 1    1     1      1 # Particles per cell in Z
+npcelx          = 2500 2500 5000  # Particles per cell in X
+npcely          = 1     1     1        # Particles per cell in Y
+npcelz          = 1    1 1        # Particles per cell in Z
 NpMaxNpRatio    = 5.0       # Maximum number of particles allocated
 
-qom             = -100.0     1.0      -100     1.0   # Charge/mass ratio
-uth             =  0.1      0.01      0.1    0.01 # Thermal velocity in X
-vth             =   0.1      0.01      0.1    0.01   # Thermal velocity in Y
-wth             =   0.1      0.01      0.1    0.01   # Thermal velocity in Z
-u0              =  0.20        0.20     -0.2     -0.2 # Drift velocity in X
+qom             = -1.0   -1.0      0.01       # Charge/mass ratio
+uth             =  0.04      0.04      0.004   # Thermal velocity in X
+vth             =   0.04      0.04      0.004      # Thermal velocity in Y
+wth             =   0.04      0.04      0.004      # Thermal velocity in Z
+u0              =  0.20        -0.20    0.004    # Drift velocity in X
 v0              =  0.0        0.0      0.0      0.0  # Drift velocity in X
 w0              =  0.0        0.0      0.0     0.0  # Drift velocity in X
 
@@ -170,7 +170,7 @@ Vinj                   = 0.0      # Velocity of the injection from the wall
 CGtol                  = 1E-3     # CG solver stopping criterium tolerance
 GMREStol               = 1E-12    # GMRES solver stopping criterium tolerance
 NiterMover             = 3        # mover predictor corrector iteration
-FieldOutputCycle       = 2      # Output for field
-ParticlesOutputCycle   = 350  # Output for particles if 1 it doesnt save particles data
+FieldOutputCycle       = 6      # Output for field
+ParticlesOutputCycle   = 600  # Output for particles if 1 it doesnt save particles data
 RestartOutputCycle     = 150000    # restart cycle
-DiagnosticsOutputCycle = 2       # Diagnostics cycle
+DiagnosticsOutputCycle = 6       # Diagnostics cycle
