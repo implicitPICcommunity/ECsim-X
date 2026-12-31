@@ -2,8 +2,8 @@
 # 2 Species
 
 #  %%%%%%%%%%%%%%%%%%% Input/Output flags %%%%%%%%%%%%%%%%%%
-SaveDirName    = DoubleGEM    # Output directory
-RestartDirName = DoubleGEM    # Restart directory (for WriteMethod=default)
+SaveDirName    = data    # Output directory
+RestartDirName = data    # Restart directory (for WriteMethod=default)
 
 #  %%%%%%%%%%%%%%%%%%% Input/Output flags %%%%%%%%%%%%%%%%%%
 
@@ -13,7 +13,7 @@ PartInit          = maxwell                          # Initial particles [ maxwe
 PartInj           = mono                             # Particle injector [ maxwell | mono ]
 WriteMethod       = h5hut                           # Output method [ default | Parallel ]
 PoissonCorrection = no                              # Poisson correction [ yes | no ]
-SimulationName    = DoubleGEM                       # Simulation name for the output
+SimulationName    = data                       # Simulation name for the output
 Cylindrical       = 0                               # Cylindrical coordinates (true = 1, false = 0)
 Lagrangian        = 0                               # Lagrangian frame of reference
 ZeroCurrent       = 0                               # 1 -> assure that the inital current is zero
@@ -21,7 +21,7 @@ ZeroCurrent       = 0                               # 1 -> assure that the inita
 MemPartGb   = -1                                    # Maximum memory allocated for the particles per process (Gb). If -1 it is not used
 
 #  %%%%%%%%%%%%%%%%%%% Magnetic Reconnection %%%%%%%%%%%%%%%%%%
-B0x = 0.0097
+B0x = 0.0693
 B0y = 0.00
 B0z = 0.00
 
@@ -34,18 +34,18 @@ delta = 0.5
 
 #  %%%%%%%%%%%%%%%%%%% TIME %%%%%%%%%%%%%%%%%%
 dt = 0.1               # dt = time step  
-ncycles = 201           # cycles
-th = 0.5               # th =   decentering parameter
+ncycles = 3001           # cycles
+th = 1               # th =   decentering parameter
 c = 1.0                # c = light speed 
 
 #  %%%%%%%%%%%%%%%%%%% SMOOTH %%%%%%%%%%%%%%%%%%
-Smooth = 0.5           # Smoothing value (5-points stencil)
+Smooth = 1.0          # Smoothing value (5-points stencil)
 
 
 # %%%%%%%%%%%%%%%%%% BOX SIZE %%%%%%%%%%%%%%%
-Lx =   25.0            # Lx = simulation box length - x direction   
-Ly =   12.5            # Ly = simulation box length - y direction
-Lz =   1.0             # Lz = simulation box length - z direction   
+Lx =   25.6           # Lx = simulation box length - x direction
+Ly =   25.6            # Ly = simulation box length - y direction
+Lz =   1.0             # Lz = simulation box length - z direction
 
 x_center =   1.        # Lx = simulation box length - x direction in m  
 y_center =   1.        # Ly = simulation box length - y direction in m
@@ -57,12 +57,12 @@ CoilSpacing= 40.0    # spacing parameter for magnets
 CoilThickness = 6.0  # Thickness of the coils (diameter)
 
 nxc =  256              # nxc = number of cells - x direction        
-nyc =  128              # nyc = number of cells - y direction
+nyc =  256             # nyc = number of cells - y direction
 nzc =  1               # nzc = number of cells - z direction        
 
 # %%%%%%%%%%%%%%%%%% MPI TOPOLOGY %%%%%%%%%%%%%%%
-XLEN = 8               # Number of subdomains in the X direction
-YLEN = 1               # Number of subdomains in the X direction
+XLEN = 1               # Number of subdomains in the X direction
+YLEN = 1              # Number of subdomains in the X direction
 ZLEN = 1               # Number of subdomains in the X direction
 
 # %%%%%%%%%%%%%% PARTICLES %%%%%%%%%%%%%%%%%
@@ -71,29 +71,23 @@ ZLEN = 1               # Number of subdomains in the X direction
 #    2,3,4,5,... = ions
 # %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-ns = 2                                 # Number of particles
+ns = 4                               # Number of particles
+rhoINIT         = 1.0  1.0 0.1 0.1          # Initial density (make sure you are neutral)
+rhoINJECT       = 0.0  0.0 0.0 0.0          # Injection density (make sure you are neutral)
+TrackParticleID = 0    0   0    0      # TrackParticleID[species] = 1=true, 0=false
 
-x_center_inj =   37.5  37.5 # center of the injector - x direction in m  
-y_center_inj =   37.5  37.5 # center of the injector - y direction in m
-z_center_inj =   0.05  0.05 # center of the injector - z direction in m  
-L_square_inj =   14.4  14.4 # diameter of the injector
+npcelx          = 20  20  20 20         # Particles per cell in X
+npcely          = 20   20  20 20         # Particles per cell in Y
+npcelz          = 1   1    1   1     # Particles per cell in Z
+NpMaxNpRatio    = 5.0                # Maximum number of particles allocated
 
-rhoINIT         = 1.0  1.0  # Initial density (make sure you are neutral)
-rhoINJECT       = 1.0  1.0  # Injection density (make sure you are neutral)
-TrackParticleID = 0    0    # TrackParticleID[species] = 1=true, 0=false 
-
-npcelx          = 8   8   # Particles per cell in X
-npcely          = 8   8   # Particles per cell in Y
-npcelz          = 8   8     # Particles per cell in Z
-NpMaxNpRatio    = 3.0                # Maximum number of particles allocated
-
-qom             = -256.0  1.0       # Charge/mass ratio
-uth             = 0.045   0.0063    # Thermal velocity in X
-vth             = 0.045   0.0063    # Thermal velocity in Y
-wth             = 0.045   0.0063    # Thermal velocity in Z
-u0              = 0.0     0.0       # Drift velocity in X
-v0              = 0.0     0.0       # Drift velocity in X
-w0              = 0.00325 -0.01624  # Drift velocity in X
+qom             = -25.0   1.0  -25.0 1.0      # Charge/mass ratio
+uth             = 0.1   0.04473296  0.1  0.04473296   # Thermal velocity in X
+vth             = 0.1   0.04473296  0.1  0.04473296  # Thermal velocity in Y
+wth             = 0.1   0.04473296  0.1  0.04473296 # Thermal velocity in Z
+u0              = 0.0     0.0   0.0  0.0     # Drift velocity in X
+v0              = 0.0     0.0   0.0  0.0     # Drift velocity in Y
+w0              = 0.0231 -0.1155 0.0 0.0  # Drift velocity in Z
 
 # %%%%%%%%%%%% Periodicity in each direction %%%%%%%%%%%%%%%
 PERIODICX       = 1                  # In direction X (1=true, 0=false)
@@ -139,9 +133,9 @@ PERIODICZ       = 1                  # In direction Z (1=true, 0=false)
 verbose                = 1        # Print to video results
 Vinj                   = 0.0      # Velocity of the injection from the wall
 CGtol                  = 1E-3     # CG solver stopping criterium tolerance
-GMREStol               = 1E-12    # GMRES solver stopping criterium tolerance
+GMREStol               = 1E-6    # GMRES solver stopping criterium tolerance
 NiterMover             = 3        # mover predictor corrector iteration
-FieldOutputCycle       = 20       # Output for field (if 0 it does not save fields data)
-ParticlesOutputCycle   = 5000     # Output for particles (if 0 it does not save particles data)
-RestartOutputCycle     = 4000     # restart cycle
-DiagnosticsOutputCycle = 1        # Diagnostics cycle
+FieldOutputCycle       = 60       # Output for field (if 0 it does not save fields data)
+ParticlesOutputCycle   = 3000     # Output for particles (if 0 it does not save particles data)
+RestartOutputCycle     = 3000     # restart cycle
+DiagnosticsOutputCycle = 60        # Diagnostics cycle
