@@ -1,0 +1,21 @@
+ECsim-X derives from the code iPIC3D, originally developed by Stefano Markidis and Giovanni Lapenta.
+
+The Energy Conserving Semi-Implicit Method (ECsim) was originally envisaged by Giovanni Lapenta.
+
+The first implementation of the ECsim code was developed by Diego Gonzalez-Herrero, Elisabetta Boella, and Giovanni Lapenta.
+
+ECsim-X incorporates contributions from Elisabetta Boella, Nitin Shukla, Filippo Spiga, Mozhgan K. Chimeh, Matt Bettencourt, and Maria Elena Innocenti.
+
+Scientific citations
+
+Scientific works based on ECsim-X are requested to appropriately acknowledge and cite the following publications:
+
+1. G. Lapenta (2017), “Exactly energy conserving semi-implicit particle in cell formulation, Journal of Computational Physics, vol. 334, p. 349.
+
+2. D. Gonzalez-Herrero, E. Boella, and G. Lapenta (2018), "Performance analysis and implementation details of the Energy Conserving Semi-Implicit Method code (ECsim)," Computer Physics Communications, vol. 229, p. 162.
+
+3. E. Boella, N. Shukla, F. Spiga, M. K. Chimeh, M. Bettencourt, and M. E. Innocenti (2026), "Accelerating the Particle-In-Cell Code ECsim with OpenACC," in 2026 34th Euromicro International Conference on Parallel, Distributed, and Network-Based Processing (PDP), Cluj-Napoca, Romania, p. 224.
+
+ECsim-X is distributed under the Apache License, Version 2.0. A copy of the license is provided in the accompanying LICENSE file.
+
+For further details, see https://www.apache.org/licenses/LICENSE-2.0.
